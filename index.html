@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0e1419" />
+    <meta
+      name="description"
+      content="七號碼頭，黃昏。選擇四款武器及一枚戰術道具，挑戰 AI 或同機分屏對戰。先贏三局獲勝。"
+    />
+    <title>斷港 · PORT ZERO — 1v1 戰術對決</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ff6827' d='M15 4h31L34 21H3zM12 26h32L31 44H0z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/port.css?v=f0f76ad7d9dd"><link rel="preload" href="assets/BarlowCondensed-BoldItalic.ttf?v=d8694f65cd70" as="font" crossorigin><link rel="preload" as="script" href="assets/port.js?v=25b77ea0654d">
+  </head>
+  <body>
+    <canvas id="stage" aria-label="七號貨櫃碼頭"></canvas>
+    <div id="loading">
+      <div class="brand">PORT <b>ZERO</b></div>
+      <div class="loader"></div>
+      <div id="progress">載入七號碼頭</div>
+      <button id="retry" hidden onclick="location.reload()">重新載入</button>
+    </div>
+    <div id="home" hidden>
+      <div class="shade"></div>
+      <div id="rotate" aria-label="左右拖曳旋轉角色"></div>
+      <div id="tools">
+        <button id="manual" title="操作說明" data-icon="keyboard"><span>操作說明</span></button>
+        <button id="mute" title="音效" aria-label="音效" data-icon="sound"></button>
+        <button id="config" title="設定" aria-label="設定" data-icon="gear"></button>
+      </div>
+      <main id="select">
+        <header>
+          <div class="brand">
+            <svg viewBox="0 0 62 54" fill="currentColor">
+              <path d="M18 2H61L53 14H10L18 2ZM8 19H51L43 31H0Z" />
+              <path d="M19 36H41L33 48H11Z" fill="#ff682b" />
+            </svg>
+            <span>PORT <b>ZERO</b></span
+            ><em>斷港</em>
+          </div>
+        </header>
+        <div id="modes" class="choice">
+          <button id="solo" data-icon="solo" aria-pressed="true">單人對戰 AI</button>
+          <button id="local" data-icon="duo" aria-pressed="false">本地雙人</button>
+        </div>
+        <div class="subhead">
+          <strong>主武器</strong><span class="en">PRIMARY WEAPON</span>
+          <div class="dash"></div>
+          <div id="player" hidden>
+            <button aria-pressed="true">P1</button><button aria-pressed="false">P2</button>
+          </div>
+        </div>
+        <div id="weapons"></div>
+        <div class="subhead">
+          <strong>戰術道具</strong><span class="en">TACTICAL</span>
+          <div class="dash"></div>
+          <small>每回合 1 枚</small>
+        </div>
+        <div class="choice" id="items">
+          <button id="smoke" data-icon="smoke" aria-pressed="true">煙霧彈</button
+          ><button id="flash" data-icon="flash" aria-pressed="false">閃光彈</button>
+        </div>
+        <button id="start" class="primary">
+          <i></i><span>開始對決</span><kbd>ENTER</kbd
+          ><svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="5">
+            <path opacity=".35" d="m3 1 9 11-9 11" />
+            <path opacity=".65" d="m16 1 9 11-9 11" />
+            <path d="m29 1 9 11-9 11" />
+          </svg>
+        </button>
+      </main>
+      <aside id="info">
+        <div class="tag">
+          <span></span><span id="role"></span><span class="separator"></span><span id="rounds"></span>
+        </div>
+        <div class="model"><b id="model"></b><span id="class"></span></div>
+        <div id="trait"></div>
+      </aside>
+      <div id="spin" data-icon="orbit">拖曳旋轉</div>
+      <div id="location"><span data-icon="pin"></span>七號碼頭<i></i>1V1<i></i>先取三局</div>
+    </div>
+    <div id="game" hidden>
+      <div id="views"></div>
+      <section id="score">
+        <div id="leftname"></div>
+        <div id="clock"><strong></strong><span></span></div>
+        <div id="rightname"></div>
+      </section>
+      <button id="pause" data-icon="pause" title="暫停" aria-label="暫停"></button>
+      <div id="announce"></div>
+      <div id="kill" hidden><span id="ending"></span><b id="winner"></b></div>
+      <div id="touch" hidden>
+        <div id="pad"><div></div></div>
+        <div id="turnzone"></div>
+        <button data-m="fire" aria-label="射擊" data-icon="scope"></button><button data-m="aim">瞄準</button
+        ><button data-m="roll">翻滾</button><button data-m="reload">換彈</button
+        ><button data-m="toss">投擲</button><button data-m="crouch">蹲伏</button
+        ><button data-m="left">左探</button><button data-m="right">右探</button>
+      </div>
+    </div>
+    <div id="overlay" hidden>
+      <section class="panel">
+        <button id="close" data-icon="close" aria-label="關閉"></button>
+        <div class="eyebrow" id="kind"></div>
+        <h2 id="heading"></h2>
+        <div id="guide" hidden>
+          <div class="guideRow"><b></b><b>P1　鍵盤及滑鼠</b><b>P2　同機鍵盤</b></div>
+          <div class="guideRow"><span>移動</span><span>W A S D</span><span>方向鍵</span></div>
+          <div class="guideRow"><span>射擊 ／ 瞄準</span><span>滑鼠左 ／ 右鍵</span><span>J ／ K</span></div>
+          <div class="guideRow"><span>左右探頭</span><span>Q ／ E</span><span>U ／ O</span></div>
+          <div class="guideRow">
+            <span>蹲伏 ／ 翻滾</span><span>C ／ 空白鍵</span><span>M ／ 右 Shift</span>
+          </div>
+          <div class="guideRow"><span>換彈 ／ 有餘彈可再按取消</span><span>R</span><span>L</span></div>
+          <div class="guideRow"><span>投擲道具</span><span>G</span><span>I</span></div>
+          <p class="mobileHelp">
+            左側搖桿移動。點一下「瞄準」或「蹲伏」切換姿勢。按住射擊鍵可同時拖曳轉向，觸控輔助瞄準可於設定內關閉。
+          </p>
+          <p>每局 90 秒，先贏三局獲勝。按住瞄準進入第一身視角。時間到由剩餘生命值較高者勝出。按 Esc 暫停。</p>
+          <p>
+            雙人模式由 P1 使用滑鼠，P2 自動轉向視野內的對手，亦可按 N
+            或逗號鍵向左或向右轉。按住瞄準可協助跟隨目標。煙霧會遮擋視線，子彈仍可穿過。
+          </p>
+          <p>
+            木箱可被步槍、狙擊槍擊穿，亦可燒毀。翻滾消耗 40
+            點耐力。燃料用盡後需冷卻，背後雙罐被擊中會殉爆。霰彈槍逐發裝填，可中途開火。
+          </p>
+        </div>
+        <div id="settings" hidden>
+          <label>音效音量<input id="volume" type="range" min="0" max="100" /><output></output></label>
+          <label>滑鼠靈敏度<input id="sense" type="range" min="20" max="220" /><output></output></label>
+          <label>垂直視野<input id="fov" type="range" min="48" max="80" /><output></output></label>
+          <label>鏡頭震動<input id="shake" type="range" min="0" max="100" /><output></output></label>
+          <label
+            >畫面質素<select id="quality">
+              <option value="0">自動調節</option>
+              <option value="1">流暢</option>
+              <option value="2">精細</option>
+            </select></label
+          >
+          <label id="assistRow" hidden>觸控輔助瞄準<input id="assist" type="checkbox" /></label>
+          <label>減少閃光<input id="reduce" type="checkbox" /></label>
+        </div>
+        <div id="rest" hidden>
+          <button class="primary" id="resume">繼續對決</button><button id="controls">操作說明</button
+          ><button id="options">設定</button><button class="back">返回選槍</button>
+        </div>
+        <div id="result" hidden>
+          <div id="total"></div>
+          <button class="primary" id="again">再戰一場</button><button class="back">返回選槍</button>
+        </div>
+      </section>
+    </div>
+    <script>window.portArt={"concreteDiffuse.jpg":"assets/concreteDiffuse.jpg?v=6db84a6d87dc","concreteRough.jpg":"assets/concreteRough.jpg?v=c7f026a611b7","concretenor_gl.jpg":"assets/concretenor_gl.jpg?v=fcda391b57a8","rustyDiffuse.jpg":"assets/rustyDiffuse.jpg?v=adaf09439151","rustyRough.jpg":"assets/rustyRough.jpg?v=178deb589623","rustynor_gl.jpg":"assets/rustynor_gl.jpg?v=995197a62cac","sunrise.hdr":"assets/sunrise.hdr?v=114fcb7ca1a8"}</script><script src="assets/port.js?v=25b77ea0654d" onerror="document.getElementById('progress').textContent='未能下載遊戲，請檢查網絡連線。'; document.getElementById('retry').hidden=false"></script><a hidden href="credits.txt">素材及授權</a>
+  </body>
+</html>
