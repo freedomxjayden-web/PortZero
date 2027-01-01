@@ -7,29 +7,31 @@
       content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
     />
     <meta name="theme-color" content="#0e1419" />
-    <meta
-      name="description"
-      content="七號碼頭，黃昏。選擇四款武器及一枚戰術道具，挑戰 AI 或同機分屏對戰。先贏三局獲勝。"
-    />
+    <meta name="description" content="四張競技地圖，四款主武器。單人對戰、同機分屏或六人大逃殺。" />
     <title>斷港 · PORT ZERO — 1v1 戰術對決</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ff6827' d='M15 4h31L34 21H3zM12 26h32L31 44H0z'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="assets/port.css?v=1160ef19e3ff"><link rel="preload" href="assets/BarlowCondensed-BoldItalic.ttf?v=d8694f65cd70" as="font" crossorigin><link rel="preload" as="script" href="assets/port.js?v=c9f5c1d1cf6c">
+    <link rel="stylesheet" href="assets/port.css?v=a648d6828961"><link rel="preload" href="assets/BarlowCondensed-BoldItalic.ttf?v=d8694f65cd70" as="font" crossorigin><link rel="preload" as="script" href="assets/port.js?v=1900c11c5c52">
   </head>
   <body>
     <canvas id="stage" aria-label="七號貨櫃碼頭"></canvas>
     <div id="loading">
       <div class="brand">PORT <b>ZERO</b></div>
       <div class="loader"></div>
-      <div id="progress">載入七號碼頭</div>
+      <div id="progress">載入競技場</div>
       <button id="retry" hidden onclick="location.reload()">重新載入</button>
     </div>
     <div id="home" hidden>
       <div class="shade"></div>
       <div id="rotate" aria-label="左右拖曳旋轉角色"></div>
       <div id="tools">
+        <div id="maps" role="group" aria-label="選擇地圖">
+          <button id="prevMap" aria-label="上一張地圖">‹</button>
+          <button id="mapName" aria-label="切換地圖"></button>
+          <button id="nextMap" aria-label="下一張地圖">›</button>
+        </div>
         <button id="manual" title="操作說明" data-icon="keyboard"><span>操作說明</span></button>
         <button id="mute" title="音效" aria-label="音效" data-icon="sound"></button>
         <button id="config" title="設定" aria-label="設定" data-icon="gear"></button>
@@ -85,7 +87,7 @@
       </aside>
       <div id="spin" data-icon="orbit">拖曳旋轉</div>
       <div id="location">
-        <span data-icon="pin"></span>七號碼頭<i></i><span id="rules">1V1　／　先取三局</span>
+        <span data-icon="pin"></span><b id="route"></b><i></i><span id="rules">1V1　／　先取三局</span>
       </div>
     </div>
     <div id="game" hidden>
@@ -184,6 +186,6 @@
         </div>
       </section>
     </div>
-    <script>window.portArt={"concreteDiffuse.jpg":"assets/concreteDiffuse.jpg?v=6db84a6d87dc","concreteRough.jpg":"assets/concreteRough.jpg?v=c7f026a611b7","concretenor_gl.jpg":"assets/concretenor_gl.jpg?v=fcda391b57a8","rustyDiffuse.jpg":"assets/rustyDiffuse.jpg?v=adaf09439151","rustyRough.jpg":"assets/rustyRough.jpg?v=178deb589623","rustynor_gl.jpg":"assets/rustynor_gl.jpg?v=995197a62cac","sunrise.hdr":"assets/sunrise.hdr?v=114fcb7ca1a8"}</script><script src="assets/port.js?v=c9f5c1d1cf6c" onerror="document.getElementById('progress').textContent='未能下載遊戲，請檢查網絡連線。'; document.getElementById('retry').hidden=false"></script><a hidden href="credits.txt">素材及授權</a>
+    <script>window.portArt={"concreteDiffuse.jpg":"assets/concreteDiffuse.jpg?v=6db84a6d87dc","concreteRough.jpg":"assets/concreteRough.jpg?v=c7f026a611b7","concretenor_gl.jpg":"assets/concretenor_gl.jpg?v=fcda391b57a8","rustyDiffuse.jpg":"assets/rustyDiffuse.jpg?v=adaf09439151","rustyRough.jpg":"assets/rustyRough.jpg?v=178deb589623","rustynor_gl.jpg":"assets/rustynor_gl.jpg?v=995197a62cac","sunrise.hdr":"assets/sunrise.hdr?v=114fcb7ca1a8"}</script><script src="assets/port.js?v=1900c11c5c52" onerror="document.getElementById('progress').textContent='未能下載遊戲，請檢查網絡連線。'; document.getElementById('retry').hidden=false"></script><a hidden href="credits.txt">素材及授權</a>
   </body>
 </html>

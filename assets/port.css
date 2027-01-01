@@ -1477,3 +1477,46 @@ kbd {
     top: 16%;
   }
 }
+#maps {
+  display: flex;
+  align-items: stretch;
+  background: #0c151ee6;
+  border-bottom: 2px solid #ff682b;
+}
+#tools #maps button {
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  min-width: 1.6em;
+  padding: 0 0.45em;
+  font-size: 1.38em;
+  height: 1.76em;
+  color: #ff985c;
+}
+#tools #maps #mapName {
+  display: grid;
+  gap: 0;
+  place-content: center;
+  min-width: 6em;
+  font-size: 0.95em;
+  height: 2.55em;
+  color: white;
+  line-height: 1.2;
+  letter-spacing: 0.07em;
+}
+#mapName small {
+  font-size: 0.69em;
+  color: #ffab73;
+  letter-spacing: 0.13em;
+}
+#tools #maps button:hover {
+  background: #ff703329;
+}
+@media (max-aspect-ratio: 93/100) {
+  #maps {
+    position: absolute;
+    right: 0;
+    top: 3.15em;
+    font-size: 0.91em;
+  }
+}
