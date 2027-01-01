@@ -16,7 +16,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ff6827' d='M15 4h31L34 21H3zM12 26h32L31 44H0z'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="assets/port.css?v=f0f76ad7d9dd"><link rel="preload" href="assets/BarlowCondensed-BoldItalic.ttf?v=d8694f65cd70" as="font" crossorigin><link rel="preload" as="script" href="assets/port.js?v=25b77ea0654d">
+    <link rel="stylesheet" href="assets/port.css?v=1160ef19e3ff"><link rel="preload" href="assets/BarlowCondensed-BoldItalic.ttf?v=d8694f65cd70" as="font" crossorigin><link rel="preload" as="script" href="assets/port.js?v=c9f5c1d1cf6c">
   </head>
   <body>
     <canvas id="stage" aria-label="七號貨櫃碼頭"></canvas>
@@ -47,6 +47,7 @@
         </header>
         <div id="modes" class="choice">
           <button id="solo" data-icon="solo" aria-pressed="true">單人對戰 AI</button>
+          <button id="royale" data-icon="scope" aria-pressed="false">大逃殺</button>
           <button id="local" data-icon="duo" aria-pressed="false">本地雙人</button>
         </div>
         <div class="subhead">
@@ -83,10 +84,29 @@
         <div id="trait"></div>
       </aside>
       <div id="spin" data-icon="orbit">拖曳旋轉</div>
-      <div id="location"><span data-icon="pin"></span>七號碼頭<i></i>1V1<i></i>先取三局</div>
+      <div id="location">
+        <span data-icon="pin"></span>七號碼頭<i></i><span id="rules">1V1　／　先取三局</span>
+      </div>
     </div>
     <div id="game" hidden>
       <div id="views"></div>
+      <aside id="radar" hidden>
+        <svg viewBox="-16 -16 32 32">
+          <rect x="-10" y="-14" width="20" height="28" stroke="#ffffff8c" stroke-width=".24" fill="#142933" />
+          <g id="buildings"></g>
+          <circle id="circle" fill="#45c0ff25" stroke="#64e4ff" stroke-width=".4" />
+          <g id="meds"></g>
+          <path
+            id="arrow"
+            d="M0 -2.1L1.25 1.1L0 .6L-1.25 1.1Z"
+            fill="#ff883f"
+            stroke="white"
+            stroke-width=".21"
+          />
+        </svg>
+      </aside>
+      <div id="zoneNotice" hidden></div>
+      <div id="feed" hidden></div>
       <section id="score">
         <div id="leftname"></div>
         <div id="clock"><strong></strong><span></span></div>
@@ -122,7 +142,14 @@
           <p class="mobileHelp">
             左側搖桿移動。點一下「瞄準」或「蹲伏」切換姿勢。按住射擊鍵可同時拖曳轉向，觸控輔助瞄準可於設定內關閉。
           </p>
-          <p>每局 90 秒，先贏三局獲勝。按住瞄準進入第一身視角。時間到由剩餘生命值較高者勝出。按 Esc 暫停。</p>
+          <p>
+            大逃殺　與五名 AI 各自為戰。留在藍圈內，走近綠色補給箱可回復 35
+            點生命及補充道具。最後生還者勝。封港時仍有多人生還，以生命值、再以距離圈心遠近決勝。
+          </p>
+          <p>
+            對決模式每局 90 秒，先贏三局獲勝。按住瞄準進入第一身視角。時間到由剩餘生命值較高者勝出。按 Esc
+            暫停。
+          </p>
           <p>
             雙人模式由 P1 使用滑鼠，P2 自動轉向視野內的對手，亦可按 N
             或逗號鍵向左或向右轉。按住瞄準可協助跟隨目標。煙霧會遮擋視線，子彈仍可穿過。
@@ -157,6 +184,6 @@
         </div>
       </section>
     </div>
-    <script>window.portArt={"concreteDiffuse.jpg":"assets/concreteDiffuse.jpg?v=6db84a6d87dc","concreteRough.jpg":"assets/concreteRough.jpg?v=c7f026a611b7","concretenor_gl.jpg":"assets/concretenor_gl.jpg?v=fcda391b57a8","rustyDiffuse.jpg":"assets/rustyDiffuse.jpg?v=adaf09439151","rustyRough.jpg":"assets/rustyRough.jpg?v=178deb589623","rustynor_gl.jpg":"assets/rustynor_gl.jpg?v=995197a62cac","sunrise.hdr":"assets/sunrise.hdr?v=114fcb7ca1a8"}</script><script src="assets/port.js?v=25b77ea0654d" onerror="document.getElementById('progress').textContent='未能下載遊戲，請檢查網絡連線。'; document.getElementById('retry').hidden=false"></script><a hidden href="credits.txt">素材及授權</a>
+    <script>window.portArt={"concreteDiffuse.jpg":"assets/concreteDiffuse.jpg?v=6db84a6d87dc","concreteRough.jpg":"assets/concreteRough.jpg?v=c7f026a611b7","concretenor_gl.jpg":"assets/concretenor_gl.jpg?v=fcda391b57a8","rustyDiffuse.jpg":"assets/rustyDiffuse.jpg?v=adaf09439151","rustyRough.jpg":"assets/rustyRough.jpg?v=178deb589623","rustynor_gl.jpg":"assets/rustynor_gl.jpg?v=995197a62cac","sunrise.hdr":"assets/sunrise.hdr?v=114fcb7ca1a8"}</script><script src="assets/port.js?v=c9f5c1d1cf6c" onerror="document.getElementById('progress').textContent='未能下載遊戲，請檢查網絡連線。'; document.getElementById('retry').hidden=false"></script><a hidden href="credits.txt">素材及授權</a>
   </body>
 </html>

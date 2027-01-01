@@ -1386,3 +1386,94 @@ kbd {
     font-size: 0.74em;
   }
 }
+#modes button {
+  font-size: 0.95em;
+  white-space: nowrap;
+  gap: 0.36em;
+  height: 3.35em;
+}
+#modes #solo {
+  flex: 1.22;
+}
+#location #rules {
+  color: inherit;
+  display: inline;
+}
+#radar {
+  position: absolute;
+  top: 1.4em;
+  left: 2em;
+  width: 8.8em;
+  background: #071018d9;
+  border: 1px solid #a9ddef55;
+  box-shadow: 0 3px 12px #0005;
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
+}
+#radar svg {
+  width: 100%;
+  display: block;
+}
+#zoneNotice,
+#feed {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: #fff;
+  font-weight: 750;
+  white-space: nowrap;
+  padding: 0.4em 0.97em;
+  background: #af3419dc;
+  letter-spacing: 0.05em;
+}
+#zoneNotice i {
+  font: bold 1.6em/1 sans-serif;
+}
+#feed {
+  top: 27%;
+  background: #081822cc;
+  border-left: 2px solid var(--orange);
+  font-size: 0.87em;
+}
+.survival #leftname,
+.survival #rightname {
+  min-width: 7.5em;
+}
+.replay #radar,
+.replay #feed,
+.replay #zoneNotice {
+  display: none;
+}
+@media (max-width: 900px) {
+  #radar {
+    left: 1em;
+    top: 1em;
+    width: min(18vw, 21vh);
+  }
+}
+@media (max-aspect-ratio: 93/100) {
+  #radar {
+    top: 6em;
+  }
+  .survival #score {
+    font-size: 0.9em;
+  }
+  #zoneNotice {
+    top: 20%;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #modes button {
+    font-size: 1.09em;
+    height: 2.9em;
+  }
+  #modes svg {
+    width: 1.06em;
+  }
+  #zoneNotice {
+    top: 16%;
+  }
+}
